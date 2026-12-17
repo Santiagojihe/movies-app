@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Daniel Felipe López Zapata, Santiago Jiménez Henao">
+    <meta name="description" content="Catálogo de series y películas consumiendo la API REST pública de TVMaze con paginación y diseño modular en JavaScript Vanilla.">
+    <title>MOVIES &amp; SERIES – Catálogo API REST</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="#top" class="brand" id="brand-logo" aria-label="Inicio del catálogo">
+                MOVIES<span>APP</span>
+            </a>
+
+            <form class="search-form" id="search-form" role="search">
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Buscar título (ej: Breaking Bad, Batman)..."
+                    aria-label="Buscar título en el catálogo"
+                    autocomplete="off"
+                >
+                <button type="submit" class="btn-search">Buscar</button>
+                <button type="button" id="btn-reset" class="btn-reset" hidden>Ver todo</button>
+            </form>
+        </div>
+    </header>
+
+    <main id="top" class="main-container">
+        <section class="catalog-header">
+            <div>
+                <h1 id="catalog-title">Catálogo Popular</h1>
+                <p id="catalog-subtitle" class="catalog-subtitle">
+                    Cargando títulos desde la API REST de TVMaze...
+                </p>
+            </div>
+            <div class="filter-bar">
+                <label for="genre-select" class="sr-only">Filtrar por género</label>
+                <select id="genre-select" class="genre-select">
+                    <option value="">Todos los géneros</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Action">Acción</option>
+                    <option value="Science-Fiction">Ciencia Ficción</option>
+                    <option value="Comedy">Comedia</option>
+                    <option value="Thriller">Suspenso</option>
+                    <option value="Crime">Crimen</option>
+                    <option value="Fantasy">Fantasía</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Contenedor dinámico: las tarjetas se construyen 100% con JavaScript -->
+        <section id="cards-grid" class="cards-grid" aria-live="polite"></section>
+
+        <!-- Contenedor dinámico de paginación -->
+        <nav id="pagination" class="pagination" aria-label="Paginación del catálogo"></nav>
+    </main>
+
+    <!-- Modal nativo <dialog> para ver detalles de cada título -->
+    <dialog id="detail-modal" class="detail-modal" aria-labelledby="modal-title"></dialog>
+
+    <footer class="footer">
+        <p>&copy; 2026 Movies App · Desarrollo Web 1 · Universidad Nacional de Colombia · Datos vía TVMaze API REST</p>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
